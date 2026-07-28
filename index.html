@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STEM Lesson Plans</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#FAF6ED;
+    --paper-line:#E4DCC8;
+    --ink:#2B3A55;
+    --ink-soft:#5B6A85;
+    --marigold:#D99A2B;
+    --marigold-dark:#B87F1C;
+    --sage:#5E8368;
+    --charcoal:#2A2620;
+    --red-pencil:#B4472E;
+    --card:#FFFFFF;
+    --chip-bg:#F3EFE2;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    background-image: repeating-linear-gradient(
+      to bottom, transparent, transparent 27px, var(--paper-line) 28px
+    );
+    font-family:'IBM Plex Sans', sans-serif;
+    color:var(--charcoal);
+    padding:32px 20px 80px;
+  }
+  .wrap{max-width:960px; margin:0 auto;}
+
+  header{margin-bottom:28px; position:relative;}
+  .eyebrow{font-family:'IBM Plex Mono', monospace; font-size:12px; letter-spacing:0.12em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:6px;}
+  h1{font-family:'Fraunces', serif; font-weight:600; font-size:34px; color:var(--ink); margin:0 0 6px; letter-spacing:-0.01em;}
+  .sub{color:var(--ink-soft); font-size:15px; max-width:64ch; line-height:1.5;}
+  .stamp{position:absolute; top:0; right:0; border:2px solid var(--red-pencil); color:var(--red-pencil); font-family:'IBM Plex Mono', monospace; font-size:11px; padding:6px 10px; transform:rotate(3deg); border-radius:3px; opacity:0.85; letter-spacing:0.04em;}
+
+  .panel{background:var(--card); border:1px solid var(--paper-line); border-radius:10px; padding:24px; box-shadow:0 1px 2px rgba(43,58,85,0.04); margin-bottom:20px;}
+  .panel h2{font-family:'Fraunces', serif; font-size:18px; font-weight:600; color:var(--ink); margin:0 0 4px;}
+  .panel .panel-note{font-size:12.5px; color:var(--ink-soft); margin:0 0 16px; line-height:1.5;}
+
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:14px 16px;}
+  .field{display:flex; flex-direction:column; gap:6px;}
+  .field.full{grid-column:1 / -1;}
+  label{font-size:12.5px; font-weight:600; color:var(--ink-soft); letter-spacing:0.01em;}
+  input, textarea, select{
+    font-family:'IBM Plex Sans', sans-serif; font-size:14.5px; padding:10px 12px;
+    border:1.5px solid var(--paper-line); border-radius:7px; background:#FFFDF8; color:var(--charcoal);
+    outline:none; transition:border-color .15s ease;
+  }
+  input:focus, textarea:focus, select:focus{border-color:var(--marigold);}
+  textarea{resize:vertical; min-height:80px; line-height:1.5;}
+  .hint{font-size:12px; color:var(--ink-soft); margin-top:2px; line-height:1.45;}
+  .inline-btn{
+    font-family:'IBM Plex Mono', monospace; font-size:12px; background:#FBF3E1; border:1.5px solid var(--marigold);
+    color:var(--marigold-dark); padding:9px 12px; border-radius:7px; cursor:pointer; white-space:nowrap; font-weight:600;
+  }
+  .inline-btn:hover{background:var(--marigold); color:#fff;}
+  .inline-btn:disabled{opacity:0.5; cursor:not-allowed;}
+  .row-with-btn{display:flex; gap:8px; align-items:flex-end;}
+  .row-with-btn select{flex:1;}
+
+  .chip-group{display:flex; flex-wrap:wrap; gap:8px;}
+  .chip{
+    display:flex; align-items:center; gap:6px; padding:8px 12px; border:1.5px solid var(--paper-line);
+    border-radius:20px; background:var(--chip-bg); font-size:13.5px; cursor:pointer; user-select:none; transition:all .12s ease;
+  }
+  .chip input{width:14px; height:14px; margin:0; accent-color:var(--sage); padding:0;}
+  .chip.checked{border-color:var(--sage); background:#EBF2EC; color:var(--sage); font-weight:600;}
+
+  .diff-desc{
+    margin-top:6px; padding:10px 12px; background:#F7F3E8; border-left:3px solid var(--marigold);
+    border-radius:0 6px 6px 0; font-size:12.5px; color:var(--ink-soft); display:none; line-height:1.5;
+  }
+
+  .struct-list{display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; margin-top:4px;}
+  .struct-item{display:flex; align-items:center; gap:8px; font-size:13.5px; padding:6px 4px;}
+  .struct-item input{accent-color:var(--marigold); width:15px; height:15px;}
+  .select-all-row{display:flex; align-items:center; gap:8px; padding-bottom:8px; margin-bottom:6px; border-bottom:1px dashed var(--paper-line); font-size:13px; font-weight:600; color:var(--ink);}
+
+  .filelist{display:flex; flex-direction:column; gap:6px; margin-top:8px;}
+  .filechip{display:flex; align-items:center; justify-content:space-between; background:#FBF8F0; border:1px solid var(--paper-line); border-radius:6px; padding:7px 10px; font-size:12.5px;}
+  .filechip button{background:none; border:none; color:var(--red-pencil); cursor:pointer; font-size:14px; line-height:1;}
+  .filechip .fname{color:var(--ink); font-weight:500;}
+  .filechip .fmeta{color:var(--ink-soft); font-family:'IBM Plex Mono', monospace; font-size:11px;}
+
+  .radio-toggle{display:flex; gap:10px;}
+  .radio-toggle label{
+    display:flex; align-items:center; gap:6px; font-weight:500; font-size:13.5px; color:var(--charcoal);
+    border:1.5px solid var(--paper-line); padding:9px 12px; border-radius:7px; cursor:pointer; flex:1; justify-content:center;
+  }
+  .radio-toggle input{accent-color:var(--marigold);}
+
+  .actions{display:flex; align-items:center; gap:14px; margin-top:22px; flex-wrap:wrap;}
+  button.generate{
+    font-family:'IBM Plex Sans', sans-serif; font-weight:600; font-size:14.5px; background:var(--marigold); color:#fff;
+    border:none; padding:13px 24px; border-radius:8px; cursor:pointer; transition:background .15s ease, transform .1s ease;
+  }
+  button.generate:hover{background:var(--marigold-dark);}
+  button.generate:active{transform:scale(0.98);}
+  button.generate:disabled{background:#D9CFB8; cursor:not-allowed;}
+  .status{font-size:13px; color:var(--ink-soft); font-family:'IBM Plex Mono', monospace;}
+  .error{color:var(--red-pencil); font-size:13.5px; margin-top:10px; display:none; white-space:pre-line;}
+
+  #output{display:none;}
+  .doc{background:var(--card); border:1px solid var(--paper-line); border-radius:10px; overflow:hidden;}
+  .doc-head{padding:22px 26px 18px; border-bottom:2px solid var(--ink); text-align:center;}
+  .doc-head .subj{font-family:'Fraunces', serif; font-weight:600; font-size:15px; color:var(--ink-soft);}
+  .doc-head .chap{font-family:'Fraunces', serif; font-weight:700; font-size:22px; color:var(--ink); margin-top:2px;}
+  .doc-head .tags{margin-top:8px; display:flex; gap:6px; justify-content:center; flex-wrap:wrap;}
+  .doc-head .tag{font-family:'IBM Plex Mono', monospace; font-size:10.5px; background:var(--chip-bg); color:var(--ink-soft); padding:3px 9px; border-radius:12px; text-transform:uppercase; letter-spacing:0.04em;}
+  .meta-table{width:100%; border-collapse:collapse; font-size:13px;}
+  .meta-table th{background:var(--ink); color:#fff; font-weight:600; padding:9px 12px; text-align:left; font-family:'IBM Plex Mono', monospace; font-size:11.5px; letter-spacing:0.04em; text-transform:uppercase;}
+  .meta-table td{padding:9px 12px; border-bottom:1px solid var(--paper-line); font-size:13.5px;}
+
+  .row{display:flex; border-bottom:1px solid var(--paper-line);}
+  .row:last-child{border-bottom:none;}
+  .row .label{width:170px; flex-shrink:0; background:#FBF8F0; font-family:'Fraunces', serif; font-weight:600; font-size:14.5px; color:var(--ink); padding:16px 18px; border-right:1px solid var(--paper-line);}
+  .row .content{padding:16px 22px; font-size:14.5px; line-height:1.65; flex:1;}
+  .row .content ul{margin:0; padding-left:20px;}
+  .row .content li{margin-bottom:6px;}
+  .row .content p{margin:0 0 10px;}
+  .row .content p:last-child{margin-bottom:0;}
+  .step{margin-bottom:10px;}
+  .step b{color:var(--ink);}
+  .answers{margin-top:12px; padding:12px 14px; background:#F3F7F1; border-left:3px solid var(--sage); border-radius:0 6px 6px 0; font-size:14px;}
+  .answers .a-title{font-weight:600; color:var(--sage); font-size:12.5px; text-transform:uppercase; letter-spacing:0.05em; margin-bottom:6px; font-family:'IBM Plex Mono', monospace;}
+
+  .img-grid{display:grid; grid-template-columns:repeat(auto-fill, minmax(140px, 1fr)); gap:10px; margin-top:10px;}
+  .img-grid figure{margin:0; border:1px solid var(--paper-line); border-radius:8px; overflow:hidden; background:#fff;}
+  .img-grid img{width:100%; height:100px; object-fit:cover; display:block;}
+  .img-grid figcaption{font-size:11px; padding:6px 8px; color:var(--ink-soft);}
+  .img-idea{display:block; font-size:13px; padding:8px 10px; border:1px dashed var(--paper-line); border-radius:6px; margin-bottom:6px; color:var(--ink); text-decoration:none;}
+  .img-idea:hover{border-color:var(--marigold); background:#FBF3E1;}
+  .img-idea b{color:var(--ink-soft); font-weight:600; font-family:'IBM Plex Mono', monospace; font-size:10.5px; text-transform:uppercase; display:block; margin-bottom:2px;}
+
+  .out-actions{display:flex; gap:10px; margin-top:16px; flex-wrap:wrap;}
+  .out-actions button{font-family:'IBM Plex Mono', monospace; font-size:12.5px; background:transparent; border:1.5px solid var(--ink-soft); color:var(--ink-soft); padding:8px 14px; border-radius:6px; cursor:pointer;}
+  .out-actions button:hover{border-color:var(--ink); color:var(--ink);}
+  .out-actions button.primary{border-color:var(--marigold); color:var(--marigold-dark); font-weight:600;}
+
+  .backend-bar{display:flex; align-items:center; gap:8px; font-size:12px; color:var(--ink-soft); margin-bottom:18px; flex-wrap:wrap;}
+  .backend-bar input{flex:1; min-width:220px; padding:7px 10px; font-size:12.5px;}
+  .backend-bar .dot{width:8px; height:8px; border-radius:50%; background:#C9BFA6; flex-shrink:0;}
+  .backend-bar .dot.ok{background:var(--sage);}
+  .backend-bar .dot.bad{background:var(--red-pencil);}
+
+  @media (max-width:640px){
+    .grid{grid-template-columns:1fr;}
+    .struct-list{grid-template-columns:1fr 1fr;}
+    .row{flex-direction:column;}
+    .row .label{width:auto; border-right:none; border-bottom:1px solid var(--paper-line);}
+    .stamp{position:static; display:inline-block; margin-top:10px; transform:rotate(0deg);}
+  }
+  @media print{
+    body{padding:0; background:#fff; background-image:none;}
+    header, .panel, .out-actions, .backend-bar{display:none !important;}
+    .wrap{max-width:100%;}
+    .doc{border:none;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="stamp">DRAFT · AUTO-GENERATED</div>
+    <div class="eyebrow">NCERT Lesson Plan Generator</div>
+    <h1>STEM Lesson Plans</h1>
+    <p class="sub">Select the book, chapter, batch and focus areas for the lesson plan you want to create.</p>
+  </header>
+
+  <div class="backend-bar">
+    <span class="dot" id="backendDot"></span>
+    <label for="backendUrl" style="margin:0;">Backend URL:</label>
+    <input id="backendUrl" type="text" placeholder="http://localhost:8000" onchange="onBackendUrlChange()">
+    <label for="accessKey" style="margin:0;">Access key:</label>
+    <input id="accessKey" type="password" placeholder="only if the backend requires one" onchange="onAccessKeyChange()">
+    <span id="backendStatus"></span>
+  </div>
+
+  <!-- BOOK & CHAPTER -->
+  <div class="panel">
+    <h2>Book &amp; chapter details</h2>
+    <p class="panel-note">Grade is 1&ndash;12. Subject loads instantly from the local list, then quietly checks NCERT.nic.in in the background and adds anything new it finds (marked 🔎). Chapter works the same way, but leans on the live search harder since local chapter data only exists for a couple of books &mdash; this runs server-side and isn't guaranteed to be complete or current, so double check anything unusual against the textbook. Use "Search NCERT.nic.in" any time to re-fetch the latest chapter list.</p>
+    <div class="grid">
+      <div class="field">
+        <label for="gradeSel">Grade</label>
+        <select id="gradeSel" onchange="onGradeChange()"></select>
+      </div>
+      <div class="field">
+        <label for="subjectSel">Subject</label>
+        <select id="subjectSel" onchange="onSubjectChange()"></select>
+      </div>
+      <div class="field">
+        <label for="bookMediumSel">Book / medium</label>
+        <select id="bookMediumSel" onchange="onBookMediumChange()">
+          <option value="english">NCERT — English medium</option>
+          <option value="hindi">NCERT — Hindi medium</option>
+          <option value="urdu">NCERT — Urdu medium</option>
+          <option value="regional">State/regional-language translation</option>
+          <option value="other">Other (type title manually)</option>
+        </select>
+      </div>
+      <div class="field" id="bookTitleField" style="display:none;">
+        <label for="bookTitle">Exact book title</label>
+        <input id="bookTitle" type="text" placeholder="e.g. Ganita Prakash, Santoor, Curiosity...">
+      </div>
+
+      <div class="field full">
+        <label for="chapterSel">Chapter</label>
+        <div class="row-with-btn">
+          <select id="chapterSel" onchange="onChapterChange()"></select>
+          <button type="button" class="inline-btn" id="fetchChBtn" onclick="fetchChaptersLive()">Search NCERT.nic.in</button>
+        </div>
+        <div class="hint" id="chapterFetchStatus"></div>
+      </div>
+
+      <div class="field full">
+        <label for="topicSel">Topic (this lesson)</label>
+        <div class="row-with-btn">
+          <select id="topicSel" onchange="onTopicChange()"></select>
+          <button type="button" class="inline-btn" id="customTopicBtn" onclick="addCustomTopic()">+ Add topic</button>
+        </div>
+        <div class="hint">A generic numbered list (Topic 1, Topic 2, ...) &mdash; pick the one matching this lesson's place in the chapter. Index code and the Previous/Next topic fields below auto-fill to match; use "+ Add topic" if you'd rather name it something specific.</div>
+      </div>
+
+      <div class="field">
+        <label for="indexcode">Index code (serial no. in chapter)</label>
+        <select id="indexcode"></select>
+      </div>
+      <div class="field">
+        <label for="pageno">Page no.</label>
+        <input id="pageno" type="text" placeholder="e.g. 3-4">
+      </div>
+      <div class="field">
+        <label for="videoSource">Video directory</label>
+        <select id="videoSource" onchange="toggleCustomVideo()">
+          <option value="diksha">DIKSHA (NCERT-aligned)</option>
+          <option value="youtube">YouTube (NCERT Official Channel)</option>
+          <option value="khan">Khan Academy</option>
+          <option value="none">None</option>
+          <option value="custom">Custom link</option>
+        </select>
+      </div>
+      <div class="field" id="customVideoField" style="display:none;">
+        <label for="video">Paste video link</label>
+        <input id="video" type="text" placeholder="https://...">
+      </div>
+
+      <div class="field full">
+        <label for="prevtopic">Previous topic (revision links back to this)</label>
+        <input id="prevtopic" type="text" placeholder="Auto-filled from the previous entry in this chapter, or edit manually">
+      </div>
+      <div class="field full">
+        <label for="nexttopic">Next topic (revision sets this up)</label>
+        <input id="nexttopic" type="text" placeholder="Auto-filled from the next entry in this chapter, or edit manually">
+      </div>
+    </div>
+  </div>
+
+  <!-- LESSON FOCUS -->
+  <div class="panel">
+    <h2>Batch, difficulty &amp; focus</h2>
+    <p class="panel-note">These shape the language level and the soft skills woven into the plan.</p>
+    <div class="grid">
+      <div class="field">
+        <label for="batchSel">Batch</label>
+        <select id="batchSel">
+          <option>Tenderfeet</option>
+          <option>Learners</option>
+          <option>Advancers</option>
+          <option>Aspirers</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="difficultySel">Difficulty / understanding level</label>
+        <select id="difficultySel" onchange="onDifficultyChange()">
+          <option value="Easy">Easy</option>
+          <option value="Moderate">Moderate</option>
+          <option value="Standard">Standard</option>
+          <option value="Non-school going">Non-school going</option>
+        </select>
+      </div>
+      <div class="field full">
+        <div class="diff-desc" id="diffDesc"></div>
+      </div>
+      <div class="field full">
+        <label>Soft skills &amp; values to weave in (select any)</label>
+        <div class="chip-group" id="valuesGroup">
+          <label class="chip"><input type="checkbox" value="Team Work" onchange="onChipToggle(this)"> Team Work</label>
+          <label class="chip"><input type="checkbox" value="Values" onchange="onChipToggle(this)"> Values</label>
+          <label class="chip"><input type="checkbox" value="Gender Equality" onchange="onChipToggle(this)"> Gender Equality</label>
+          <label class="chip"><input type="checkbox" value="Empathy" onchange="onChipToggle(this)"> Empathy</label>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTENT & MEDIA -->
+  <div class="panel">
+    <h2>Additional context &amp; media</h2>
+    <div class="grid">
+      <div class="field full">
+        <label for="content">Additional information</label>
+        <textarea id="content" placeholder="Anything specific you want reflected that a web search might miss - local examples, a teacher's note, a correction to NCERT phrasing, etc."></textarea>
+        <div class="hint">Chapter content is fetched live from NCERT/DIKSHA during generation. Use this box for extra grounding, not as the primary source.</div>
+      </div>
+      <div class="field full">
+        <label for="fileUpload">Upload reference material (PDF, DOC/DOCX, PPT/PPTX, JPG, PNG)</label>
+        <input id="fileUpload" type="file" multiple accept=".pdf,.doc,.docx,.ppt,.pptx,.jpg,.jpeg,.png" onchange="onFilesSelected(event)">
+        <div class="hint">Images and PDFs are sent to the backend and read directly by the model as part of the prompt. Word/PowerPoint files are attached by name only (their text isn't extracted) — paste key text into the box above if it matters.</div>
+        <div class="filelist" id="fileList"></div>
+      </div>
+      <div class="field full">
+        <label>Lesson images</label>
+        <div class="radio-toggle" id="imageModeToggle">
+          <label id="imgModeNoneLbl"><input type="radio" name="imgMode" value="none" checked onchange="onImageModeChange()"> No images</label>
+          <label id="imgModeAiLbl"><input type="radio" name="imgMode" value="ai" onchange="onImageModeChange()"> Let the AI suggest images</label>
+          <label id="imgModeUploadLbl"><input type="radio" name="imgMode" value="upload" onchange="onImageModeChange()"> I'll upload my own images</label>
+        </div>
+        <div class="hint" id="imageHint" style="margin-top:8px;"></div>
+        <input id="ownImages" type="file" multiple accept=".jpg,.jpeg,.png" style="display:none; margin-top:8px;" onchange="onOwnImagesSelected(event)">
+        <div class="filelist" id="ownImageList"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STRUCTURE & OUTPUT -->
+  <div class="panel">
+    <h2>Structure &amp; output format</h2>
+    <div class="grid">
+      <div class="field full">
+        <label>Lesson plan sections to include</label>
+        <div class="select-all-row">
+          <input type="checkbox" id="selectAllSections" checked onchange="toggleAllSections(this.checked)">
+          <label for="selectAllSections" style="margin:0; cursor:pointer;">Select all</label>
+        </div>
+        <div class="struct-list" id="structList"></div>
+        <div class="hint">Uploaded a house-style template separately? Paste its section headers into "Additional information" above and I'll follow that order/labels instead.</div>
+      </div>
+      <div class="field">
+        <label for="formatSel">Final file format</label>
+        <select id="formatSel">
+          <option value="onscreen">On-screen only (view / copy / .txt)</option>
+          <option value="pdf">PDF (print dialog → Save as PDF)</option>
+          <option value="doc">Word document (.doc)</option>
+          <option value="pptx">PowerPoint (.pptx)</option>
+          <option value="image">Image (.png)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="generate" id="genBtn" onclick="generatePlan()">Create lesson plan</button>
+      <span class="status" id="statusText"></span>
+    </div>
+    <div class="error" id="errorText"></div>
+  </div>
+
+  <div id="output">
+    <div class="doc" id="docContainer"></div>
+    <div class="out-actions">
+      <button onclick="copyPlan()">Copy as text</button>
+      <button onclick="downloadPlan()">Download .txt</button>
+      <button class="primary" onclick="exportInChosenFormat()" id="exportBtn">Download selected format</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+/* ============================= BACKEND CONNECTION ============================= */
+
+function getBackendUrl(){
+  return (document.getElementById('backendUrl').value || '').trim().replace(/\/+$/,'');
+}
+
+function getAccessKey(){
+  return (document.getElementById('accessKey').value || '').trim();
+}
+
+// Every POST call that costs an Anthropic API call sends this header. The backend
+// only checks it if APP_ACCESS_KEY is set server-side - harmless to send when it
+// isn't (the header is just ignored), and required once it is.
+function gatedHeaders(){
+  const h = { 'Content-Type': 'application/json' };
+  const key = getAccessKey();
+  if(key) h['X-App-Key'] = key;
+  return h;
+}
+
+function onAccessKeyChange(){
+  localStorage.setItem('stemAccessKey', document.getElementById('accessKey').value.trim());
+}
+
+function onBackendUrlChange(){
+  localStorage.setItem('stemBackendUrl', document.getElementById('backendUrl').value.trim());
+  checkBackendHealth();
+  loadIndexFromBackend();
+}
+
+async function checkBackendHealth(){
+  const dot = document.getElementById('backendDot');
+  const statusEl = document.getElementById('backendStatus');
+  const url = getBackendUrl();
+  if(!url){ dot.className = 'dot'; statusEl.textContent = 'Enter your backend URL to begin.'; return; }
+  dot.className = 'dot';
+  statusEl.textContent = 'Checking…';
+  try{
+    const res = await fetch(url + '/health');
+    if(!res.ok) throw new Error('bad status');
+    dot.className = 'dot ok';
+    statusEl.textContent = 'Connected.';
+  }catch(e){
+    dot.className = 'dot bad';
+    statusEl.textContent = 'Could not reach backend at this URL.';
+  }
+}
+
+/* ============================= REFERENCE DATA (from backend) ============================= */
+
+let SUBJECTS_BY_GRADE = {};
+let INDEX_DATA = [];
+
+const DIFFICULTY_DESCRIPTIONS = {
+  "Easy": "Children grasp the concept in one go. The plan can move at a normal pace with a single pass through each idea.",
+  "Moderate": "Most children keep pace, but a few may struggle. The plan builds in a bit of extra scaffolding and repetition so everyone reaches an optimum level of understanding.",
+  "Standard": "For children already in school who learn at a steady pace. Content stays close to the book/resources, in careful, very simple language, with no shortcuts taken.",
+  "Non-school going": "The simplest possible framing — written so an educator can teach it to a child with zero prior exposure to the concept, starting from scratch."
+};
+
+const STRUCTURE_SECTIONS = [
+  {id:"revision", label:"Revision"},
+  {id:"objective", label:"Objective"},
+  {id:"sel", label:"SEL Focus"},
+  {id:"materials", label:"Material Required"},
+  {id:"intro", label:"Introductory Questions"},
+  {id:"activity", label:"Activity"},
+  {id:"explanation", label:"Explanation"},
+  {id:"practice", label:"Practice Exercise"},
+  {id:"homework", label:"Homework"}
+];
+
+let lastPlanText = "";
+let lastMeta = null;
+let lastPlan = null;
+let uploadedFiles = [];   // {name, type, size, base64, kind: 'image'|'pdf'|'other'}
+let ownImages = [];       // {name, base64}
+let chapterFetchSeq = 0;  // guards against stale live-chapter-search responses when grade/subject change quickly
+let subjectFetchSeq = 0;  // same, for the live subject search
+const TOPIC_COUNT = 30;   // size of the generic "Topic 1, Topic 2, ..." list offered per chapter
+
+/* ============================= INIT ============================= */
+
+function uniq(arr){ return [...new Set(arr)]; }
+
+function populateSelect(sel, options, placeholder){
+  sel.innerHTML = '';
+  if(placeholder){
+    const o = document.createElement('option');
+    o.value = ''; o.textContent = placeholder; o.disabled = true; o.selected = true;
+    sel.appendChild(o);
+  }
+  options.forEach(v => {
+    const o = document.createElement('option');
+    o.value = v; o.textContent = v;
+    sel.appendChild(o);
+  });
+}
+
+async function loadIndexFromBackend(){
+  const url = getBackendUrl();
+  if(!url) return;
+  const status = document.getElementById('chapterFetchStatus');
+  try{
+    const res = await fetch(url + '/index');
+    if(!res.ok) throw new Error('Failed to load index (' + res.status + ')');
+    const data = await res.json();
+    SUBJECTS_BY_GRADE = data.subjects_by_grade || {};
+    INDEX_DATA = data.topics || [];
+    initGradeDropdown();
+  }catch(e){
+    status.textContent = 'Could not load index from backend: ' + (e.message || e);
+  }
+}
+
+function initGradeDropdown(){
+  const grades = Object.keys(SUBJECTS_BY_GRADE).sort((a,b)=>Number(a)-Number(b));
+  populateSelect(document.getElementById('gradeSel'), grades, 'Select grade');
+  onGradeChange();
+}
+
+function initStaticUI(){
+  const idxSel = document.getElementById('indexcode');
+  idxSel.innerHTML = '';
+  for(let i=1;i<=60;i++){
+    const o = document.createElement('option');
+    o.value = String(i); o.textContent = String(i);
+    idxSel.appendChild(o);
+  }
+
+  const structList = document.getElementById('structList');
+  structList.innerHTML = STRUCTURE_SECTIONS.map(s =>
+    `<label class="struct-item"><input type="checkbox" class="section-cb" value="${s.id}" checked onchange="onSectionCbChange()"> ${s.label}</label>`
+  ).join('');
+
+  onDifficultyChange();
+  onImageModeChange();
+
+  const saved = localStorage.getItem('stemBackendUrl') || 'http://localhost:8000';
+  document.getElementById('backendUrl').value = saved;
+  document.getElementById('accessKey').value = localStorage.getItem('stemAccessKey') || '';
+  checkBackendHealth();
+  loadIndexFromBackend();
+}
+
+function onGradeChange(){
+  const grade = document.getElementById('gradeSel').value;
+  const subjects = SUBJECTS_BY_GRADE[grade] || [];
+  populateSelect(document.getElementById('subjectSel'), subjects, 'Select subject');
+  onSubjectChange();
+  // Local list loads instantly; augment it in the background with whatever
+  // NCERT.nic.in currently lists for this grade, in case the syllabus has changed.
+  if(grade){
+    fetchAndAppendSubjects();
+  }
+}
+
+function onSubjectChange(){
+  onBookMediumChange();
+  const subject = document.getElementById('subjectSel').value;
+  const grade = document.getElementById('gradeSel').value;
+  const chapters = uniq(INDEX_DATA.filter(r => r.subject === subject && r.grade === grade).map(r => r.chapterName));
+  populateSelect(document.getElementById('chapterSel'), chapters, chapters.length ? 'Select chapter (or search NCERT.nic.in)' : 'Loading chapters from NCERT.nic.in…');
+  document.getElementById('chapterFetchStatus').textContent = '';
+  onChapterChange();
+  // Most grade/subject combos have no local chapter list - auto-fetch the live
+  // NCERT/epathshala chapter list so the dropdown is actually usable without
+  // requiring a manual click every time.
+  if(chapters.length === 0 && subject && grade){
+    fetchAndAppendChapters({ autoSelectFirst: true });
+  }
+}
+
+function onBookMediumChange(){
+  const medium = document.getElementById('bookMediumSel').value;
+  document.getElementById('bookTitleField').style.display = (medium === 'other') ? 'flex' : 'none';
+}
+
+function onChapterChange(){
+  populateGenericTopics();
+  onTopicChange();
+}
+
+// Topic titles vary too much lesson-to-lesson to keep a real per-chapter example
+// list in sync, so this is a plain numbered list (Topic 1, Topic 2, ...) that any
+// chapter can use. Rename a specific one with "+ Add topic" if you want the
+// generated plan to reflect an actual topic name instead of a number.
+function populateGenericTopics(){
+  const topics = [];
+  for(let i = 1; i <= TOPIC_COUNT; i++) topics.push('Topic ' + i);
+  populateSelect(document.getElementById('topicSel'), topics, 'Select topic');
+}
+
+function onTopicChange(){
+  const topic = document.getElementById('topicSel').value;
+  const m = /^Topic (\d+)$/.exec(topic);
+  if(!m) return; // a custom-typed topic name - leave index code / prev / next as the user set them
+
+  const num = parseInt(m[1], 10);
+  const idxSel = document.getElementById('indexcode');
+  if(num >= 1 && num <= 60) idxSel.value = String(num);
+  document.getElementById('prevtopic').value = num > 1 ? ('Topic ' + (num - 1)) : '';
+  document.getElementById('nexttopic').value = num < TOPIC_COUNT ? ('Topic ' + (num + 1)) : '';
+}
+
+function addCustomTopic(){
+  const t = prompt('Type the topic name for this lesson:');
+  if(!t) return;
+  const sel = document.getElementById('topicSel');
+  const o = document.createElement('option');
+  o.value = t; o.textContent = t;
+  sel.appendChild(o);
+  sel.value = t;
+  onTopicChange();
+}
+
+function toggleCustomVideo(){
+  const src = document.getElementById('videoSource').value;
+  document.getElementById('customVideoField').style.display = (src === 'custom') ? 'flex' : 'none';
+}
+
+function onChipToggle(inputEl){
+  inputEl.closest('.chip').classList.toggle('checked', inputEl.checked);
+}
+
+function onDifficultyChange(){
+  const val = document.getElementById('difficultySel').value;
+  const box = document.getElementById('diffDesc');
+  box.textContent = DIFFICULTY_DESCRIPTIONS[val] || '';
+  box.style.display = 'block';
+}
+
+function toggleAllSections(checked){
+  document.querySelectorAll('.section-cb').forEach(cb => cb.checked = checked);
+}
+function onSectionCbChange(){
+  const all = document.querySelectorAll('.section-cb');
+  const checked = document.querySelectorAll('.section-cb:checked');
+  document.getElementById('selectAllSections').checked = (all.length === checked.length);
+}
+function getSelectedSections(){
+  return Array.from(document.querySelectorAll('.section-cb:checked')).map(cb => cb.value);
+}
+
+function onImageModeChange(){
+  const mode = document.querySelector('input[name="imgMode"]:checked').value;
+  document.getElementById('ownImages').style.display = (mode === 'upload') ? 'block' : 'none';
+  const hint = document.getElementById('imageHint');
+  if(mode === 'ai'){
+    hint.textContent = "The model will propose a short list of image ideas (caption + search link) relevant to the topic. It cannot directly embed third-party images here (hotlinking is unreliable and may raise copyright issues), so you'll get clickable search links to pick images from yourself.";
+  } else if(mode === 'upload'){
+    hint.textContent = 'Upload your own JPG/PNG images below — these will be embedded directly into the generated lesson plan.';
+  } else {
+    hint.textContent = '';
+  }
+}
+
+/* ============================= LIVE NCERT SUBJECT SEARCH (via backend) ============================= */
+
+async function fetchAndAppendSubjects(){
+  const grade = document.getElementById('gradeSel').value;
+  const medium = document.getElementById('bookMediumSel').value;
+  const bookTitle = document.getElementById('bookTitle').value.trim();
+  const backend = getBackendUrl();
+  if(!backend || !grade) return;
+
+  const seq = ++subjectFetchSeq;
+  try{
+    const res = await fetch(backend + '/subjects-search', {
+      method: 'POST',
+      headers: gatedHeaders(),
+      body: JSON.stringify({ grade, medium, book_title: bookTitle })
+    });
+    if(res.status === 401) throw new Error('Backend rejected the access key.');
+    if(!res.ok) throw new Error(`Subject search failed (${res.status})`);
+    const data = await res.json();
+    if(seq !== subjectFetchSeq) return; // a newer grade selection superseded this fetch
+
+    const names = (data.subjects || []).filter(Boolean);
+    const sel = document.getElementById('subjectSel');
+    const existing = new Set(Array.from(sel.options).map(o => o.value));
+    names.forEach(n => {
+      if(!existing.has(n)){
+        const o = document.createElement('option');
+        o.value = n; o.textContent = '🔎 ' + n;
+        sel.appendChild(o);
+      }
+    });
+  }catch(e){
+    // Silent - the local subject list is already usable, this is just an
+    // opportunistic freshness check against the live syllabus.
+  }
+}
+
+/* ============================= LIVE NCERT CHAPTER SEARCH (via backend) ============================= */
+
+async function fetchAndAppendChapters(opts){
+  opts = opts || {};
+  const status = document.getElementById('chapterFetchStatus');
+  const grade = document.getElementById('gradeSel').value;
+  const subject = document.getElementById('subjectSel').value;
+  const medium = document.getElementById('bookMediumSel').value;
+  const bookTitle = document.getElementById('bookTitle').value.trim();
+  const backend = getBackendUrl();
+
+  if(!backend){ status.textContent = 'Enter your backend URL above first.'; return; }
+  if(!grade || !subject){ status.textContent = 'Pick a grade and subject first.'; return; }
+
+  const seq = ++chapterFetchSeq;
+  status.textContent = 'Searching ncert.nic.in / epathshala for the current syllabus…';
+
+  try{
+    const res = await fetch(backend + '/chapters-search', {
+      method: 'POST',
+      headers: gatedHeaders(),
+      body: JSON.stringify({ grade, subject, medium, book_title: bookTitle })
+    });
+    if(res.status === 401) throw new Error('Backend rejected the access key.');
+    if(!res.ok) throw new Error(`Search failed (${res.status})`);
+    const data = await res.json();
+    if(seq !== chapterFetchSeq) return; // a newer grade/subject selection superseded this fetch
+
+    const names = (data.chapters || []).map(c => c.chapterName).filter(Boolean);
+    const sel = document.getElementById('chapterSel');
+
+    // Drop the "Loading…" placeholder now that we have a real answer either way
+    const placeholder = Array.from(sel.options).find(o => o.disabled);
+    if(placeholder) placeholder.remove();
+
+    const existing = new Set(Array.from(sel.options).map(o => o.value));
+    let firstAdded = null;
+    names.forEach(n => {
+      if(!existing.has(n)){
+        const o = document.createElement('option');
+        o.value = n; o.textContent = '🔎 ' + n;
+        sel.appendChild(o);
+        if(firstAdded === null) firstAdded = n;
+      }
+    });
+
+    if(names.length === 0){
+      const o = document.createElement('option');
+      o.value = ''; o.textContent = 'No chapters found — try a different medium, or pick from the local list';
+      o.disabled = true; o.selected = true;
+      sel.appendChild(o);
+    }
+
+    if(opts.autoSelectFirst && firstAdded && !sel.value){
+      sel.value = firstAdded;
+      onChapterChange();
+    }
+
+    status.textContent = names.length
+      ? `Found ${names.length} chapter(s) from NCERT.nic.in (marked 🔎). These have no example topic breakdown yet; use "+ Add topic".`
+      : 'No chapters found via live search. Try a different medium/book title.';
+  }catch(err){
+    if(seq !== chapterFetchSeq) return;
+    status.textContent = 'Could not fetch live chapter list: ' + (err.message || 'unknown error') + '. Try again, or pick from the local list.';
+  }
+}
+
+function fetchChaptersLive(){
+  const btn = document.getElementById('fetchChBtn');
+  btn.disabled = true;
+  fetchAndAppendChapters({ autoSelectFirst: false }).finally(() => { btn.disabled = false; });
+}
+
+/* ============================= FILE HANDLING ============================= */
+
+function fileToBase64(file){
+  return new Promise((resolve, reject) => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result.split(',')[1]);
+    r.onerror = () => reject(new Error('Could not read file'));
+    r.readAsDataURL(file);
+  });
+}
+
+function classifyFile(file){
+  if(file.type.startsWith('image/')) return 'image';
+  if(file.type === 'application/pdf') return 'pdf';
+  return 'other';
+}
+
+async function onFilesSelected(evt){
+  const files = Array.from(evt.target.files || []);
+  for(const f of files){
+    const kind = classifyFile(f);
+    let base64 = null;
+    if(kind === 'image' || kind === 'pdf'){
+      try{ base64 = await fileToBase64(f); }catch(e){ /* skip */ }
+    }
+    uploadedFiles.push({name: f.name, type: f.type, size: f.size, base64, kind});
+  }
+  renderFileList();
+  evt.target.value = '';
+}
+
+function renderFileList(){
+  const box = document.getElementById('fileList');
+  box.innerHTML = uploadedFiles.map((f,i) => `
+    <div class="filechip">
+      <span><span class="fname">${escHtml(f.name)}</span> <span class="fmeta">(${f.kind}${f.base64 ? '' : ', not parsed'})</span></span>
+      <button type="button" onclick="removeFile(${i})">✕</button>
+    </div>`).join('');
+}
+function removeFile(i){ uploadedFiles.splice(i,1); renderFileList(); }
+
+async function onOwnImagesSelected(evt){
+  const files = Array.from(evt.target.files || []);
+  for(const f of files){
+    try{
+      const base64 = await fileToBase64(f);
+      ownImages.push({name: f.name, base64, mime: f.type});
+    }catch(e){ /* skip */ }
+  }
+  renderOwnImageList();
+  evt.target.value = '';
+}
+function renderOwnImageList(){
+  const box = document.getElementById('ownImageList');
+  box.innerHTML = ownImages.map((f,i) => `
+    <div class="filechip">
+      <span class="fname">${escHtml(f.name)}</span>
+      <button type="button" onclick="removeOwnImage(${i})">✕</button>
+    </div>`).join('');
+}
+function removeOwnImage(i){ ownImages.splice(i,1); renderOwnImageList(); }
+
+function escHtml(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* ============================= PLAN GENERATION (via backend) ============================= */
+
+function esc(s){
+  return (s||"").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+function listOrPara(val){
+  if(Array.isArray(val)){
+    return '<ul>' + val.map(i=>`<li>${esc(i)}</li>`).join('') + '</ul>';
+  }
+  return `<p>${esc(val||'').replace(/\n\n/g,'</p><p>').replace(/\n/g,'<br>')}</p>`;
+}
+
+async function generatePlan(){
+  const btn = document.getElementById('genBtn');
+  const statusText = document.getElementById('statusText');
+  const errorText = document.getElementById('errorText');
+  errorText.style.display = 'none';
+
+  const backend = getBackendUrl();
+  if(!backend){
+    errorText.textContent = 'Enter your backend URL at the top of the page first.';
+    errorText.style.display = 'block';
+    return;
+  }
+
+  const subject = document.getElementById('subjectSel').value;
+  const grade = document.getElementById('gradeSel').value;
+  const chapter = document.getElementById('chapterSel').value;
+  const topic = document.getElementById('topicSel').value;
+  const indexcode = document.getElementById('indexcode').value.trim();
+  const pageno = document.getElementById('pageno').value.trim();
+  const videoSource = document.getElementById('videoSource').value;
+  const customVideoLink = document.getElementById('video').value.trim();
+  const prevtopic = document.getElementById('prevtopic').value.trim();
+  const nexttopic = document.getElementById('nexttopic').value.trim();
+  const content = document.getElementById('content').value.trim();
+  const batch = document.getElementById('batchSel').value;
+  const difficulty = document.getElementById('difficultySel').value;
+  const values = Array.from(document.querySelectorAll('#valuesGroup input:checked')).map(i => i.value);
+  const sections = getSelectedSections();
+  const imageMode = document.querySelector('input[name="imgMode"]:checked').value;
+  const medium = document.getElementById('bookMediumSel').value;
+  const bookTitle = document.getElementById('bookTitle').value.trim();
+
+  if(!subject || !chapter || !topic){
+    errorText.textContent = 'Please select a Subject, Chapter, and Topic.';
+    errorText.style.display = 'block';
+    return;
+  }
+  if(sections.length === 0){
+    errorText.textContent = 'Select at least one section in "Lesson plan sections to include".';
+    errorText.style.display = 'block';
+    return;
+  }
+
+  btn.disabled = true;
+  statusText.textContent = 'Searching NCERT/DIKSHA sources and generating…';
+  document.getElementById('output').style.display = 'none';
+
+  const attachments = uploadedFiles.map(f => ({
+    name: f.name,
+    media_type: f.type || 'application/octet-stream',
+    kind: f.kind,
+    base64: f.base64 || null
+  }));
+
+  const payload = {
+    subject, grade, medium, book_title: bookTitle,
+    chapter, topic,
+    index_code: indexcode, page_no: pageno,
+    prev_topic: prevtopic, next_topic: nexttopic,
+    video_source: videoSource, custom_video_link: customVideoLink,
+    batch, difficulty, values, sections,
+    image_mode: imageMode,
+    additional_context: content,
+    attachments
+  };
+
+  try{
+    const res = await fetch(backend + '/generate-lesson-plan', {
+      method: 'POST',
+      headers: gatedHeaders(),
+      body: JSON.stringify(payload)
+    });
+
+    if(!res.ok){
+      let detail = res.status === 401 ? 'Backend rejected the access key. Check the "Access key" field above.' : `Request failed (${res.status})`;
+      try{ const j = await res.json(); if(j.detail) detail = j.detail; }catch(e){}
+      throw new Error(detail);
+    }
+
+    const plan = await res.json();
+    const meta = plan._meta || {};
+    meta.mediumLabel = meta.medium_label;
+    meta.indexcode = meta.index_code;
+    meta.pageno = meta.page_no;
+
+    renderPlan(meta, plan, sections, imageMode);
+    statusText.textContent = 'Done.';
+
+    const fmt = document.getElementById('formatSel').value;
+    if(fmt !== 'onscreen'){
+      statusText.textContent = 'Done. Preparing ' + fmt.toUpperCase() + ' download…';
+      setTimeout(() => exportInChosenFormat(), 400);
+    }
+  }catch(err){
+    errorText.textContent = err.message || 'Something went wrong generating the plan.';
+    errorText.style.display = 'block';
+    statusText.textContent = '';
+  }finally{
+    btn.disabled = false;
+  }
+}
+
+function row(label, contentHtml){
+  return `<div class="row"><div class="label">${label}</div><div class="content">${contentHtml}</div></div>`;
+}
+
+function renderPlan(meta, plan, sections, imageMode){
+  const doc = document.getElementById('docContainer');
+  const has = (id) => sections.includes(id);
+  const rows = [];
+
+  if(has('revision')) rows.push(row('Revision', listOrPara(plan.revision)));
+  if(has('objective')) rows.push(row('Objective', listOrPara(plan.objective)));
+  if(has('sel') && plan.sel_competency){
+    let selHtml = `<div class="step"><b>${esc(plan.sel_competency)}</b></div><p>${esc(plan.sel_integration||'')}</p>`;
+    if(meta.values && meta.values.length && plan.values_integration){
+      selHtml += `<div class="step" style="margin-top:8px;"><b>Soft skills / values woven in:</b> ${esc(meta.values.join(', '))}</div><p>${esc(plan.values_integration)}</p>`;
+    }
+    rows.push(row('SEL Focus', selHtml));
+  }
+  if(has('materials')) rows.push(row('Material Required', esc(plan.materials||'')));
+  if(has('intro')) rows.push(row('Introductory Questions', listOrPara(plan.intro_questions)));
+
+  if(has('activity')){
+    let activityHtml = '';
+    activityHtml += `<div class="step"><b>Instructions for the activity:</b></div>` + listOrPara(plan.activity_instructions);
+    (plan.activity_steps||[]).forEach(s => { activityHtml += `<div class="step">${esc(s)}</div>`; });
+    if(plan.activity_note){
+      activityHtml += `<div class="step" style="margin-top:10px;"><b>Note / Activity briefing:</b><br>${esc(plan.activity_note)}</div>`;
+    }
+    if(imageMode === 'upload' && ownImages.length){
+      activityHtml += `<div class="img-grid">` + ownImages.map(im =>
+        `<figure><img src="data:${im.mime};base64,${im.base64}" alt="${escHtml(im.name)}"><figcaption>${escHtml(im.name)}</figcaption></figure>`
+      ).join('') + `</div>`;
+    }
+    if(imageMode === 'ai' && plan.image_ideas && plan.image_ideas.length){
+      activityHtml += `<div style="margin-top:12px;"><b style="font-size:12.5px; color:var(--ink-soft);">Suggested reference images:</b><div style="margin-top:6px;">` +
+        plan.image_ideas.map(idea => {
+          const parts = idea.split('—');
+          const caption = (parts[0]||idea).trim();
+          const query = (parts[1]||idea).trim();
+          const url = 'https://www.google.com/search?tbm=isch&q=' + encodeURIComponent(query);
+          return `<a class="img-idea" href="${url}" target="_blank" rel="noopener"><b>${escHtml(caption)}</b>${escHtml(query)}</a>`;
+        }).join('') + `</div></div>`;
+    }
+    rows.push(row('Activity', activityHtml));
+  }
+
+  if(has('explanation')){
+    let explHtml = '';
+    explHtml += `<div class="step"><b>Instructions for the Educator:</b></div>` + listOrPara(plan.explanation_instructions);
+    explHtml += listOrPara(plan.explanation_points);
+    rows.push(row('Explanation', explHtml));
+  }
+
+  if(has('practice')){
+    let practiceHtml = '';
+    practiceHtml += `<div class="step"><b>Instructions for Educators:</b></div>` + listOrPara(plan.practice_instructions);
+    if(plan.practice_worked_example) practiceHtml += `<div class="step"><b>For example:</b> ${esc(plan.practice_worked_example)}</div>`;
+    practiceHtml += `<div class="step"><b>Questions:</b></div>` + listOrPara(plan.practice_questions);
+    if(plan.practice_answers && plan.practice_answers.length){
+      practiceHtml += `<div class="answers"><div class="a-title">Answers</div>` + listOrPara(plan.practice_answers) + `</div>`;
+    }
+    rows.push(row('Practice Exercise', practiceHtml));
+  }
+
+  if(has('homework')) rows.push(row('Homework', listOrPara(plan.homework)));
+
+  const tags = [meta.batch, meta.difficulty, ...(meta.values||[])].filter(Boolean)
+    .map(t => `<span class="tag">${esc(t)}</span>`).join('');
+
+  doc.innerHTML = `
+    <div class="doc-head">
+      <div class="subj">Subject - ${esc(meta.subject)} (${esc(meta.mediumLabel||'')})</div>
+      <div class="chap">Chapter Name - ${esc(meta.chapter)}</div>
+      <div class="tags">${tags}</div>
+    </div>
+    <table class="meta-table">
+      <tr><th>Index Code</th><th>Topic</th><th>Page No.</th><th>Video</th></tr>
+      <tr>
+        <td>${esc(meta.indexcode || '-')}</td>
+        <td>${esc(meta.topic)}</td>
+        <td>${esc(meta.pageno || '-')}</td>
+        <td>${esc(meta.video)}</td>
+      </tr>
+    </table>
+    ${rows.join('')}
+  `;
+
+  document.getElementById('output').style.display = 'block';
+  lastMeta = meta; lastPlan = plan;
+  lastPlanText = buildPlainText(meta, plan, sections);
+  document.getElementById('output').scrollIntoView({behavior:'smooth', block:'start'});
+  if(plan.source_note){
+    document.getElementById('statusText').textContent = `Source: ${plan.source_note}`;
+  }
+}
+
+function buildPlainText(meta, plan, sections){
+  const has = (id) => sections.includes(id);
+  const L = (arr) => Array.isArray(arr) ? arr.map(i=>'- '+i).join('\n') : arr;
+  let out = `Subject- ${meta.subject} (${meta.mediumLabel||''})
+Chapter Name- ${meta.chapter}
+Batch: ${meta.batch} | Difficulty: ${meta.difficulty}${meta.values && meta.values.length ? ' | Values: ' + meta.values.join(', ') : ''}
+
+Index Code: ${meta.indexcode || '-'} | Topic: ${meta.topic} | Page No.: ${meta.pageno || '-'} | Video: ${meta.video}
+`;
+  if(has('revision')) out += `\nREVISION\n${plan.revision}\n`;
+  if(has('objective')) out += `\nOBJECTIVE\n${plan.objective}\n`;
+  if(has('sel') && plan.sel_competency) out += `\nSEL FOCUS (${plan.sel_competency})\n${plan.sel_integration || ''}\n${plan.values_integration || ''}\n`;
+  if(has('materials')) out += `\nMATERIAL REQUIRED\n${plan.materials}\n`;
+  if(has('intro')) out += `\nINTRODUCTORY QUESTIONS\n${L(plan.intro_questions)}\n`;
+  if(has('activity')) out += `\nACTIVITY\n${L(plan.activity_instructions)}\n${(plan.activity_steps||[]).join('\n')}\n${plan.activity_note || ''}\n`;
+  if(has('explanation')) out += `\nEXPLANATION\n${L(plan.explanation_instructions)}\n${L(plan.explanation_points)}\n`;
+  if(has('practice')) out += `\nPRACTICE EXERCISE\n${L(plan.practice_instructions)}\nFor example: ${plan.practice_worked_example || ''}\nQuestions:\n${L(plan.practice_questions)}\nAnswers:\n${L(plan.practice_answers)}\n`;
+  if(has('homework')) out += `\nHOMEWORK\n${plan.homework}\n`;
+  return out;
+}
+
+function copyPlan(){
+  navigator.clipboard.writeText(lastPlanText).then(()=>{
+    const btn = event.target;
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(()=>btn.textContent = orig, 1500);
+  });
+}
+
+function downloadPlan(){
+  const blob = new Blob([lastPlanText], {type:'text/plain'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'lesson-plan.txt'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* ============================= FORMAT EXPORT ============================= */
+
+function loadScriptOnce(src, globalCheck){
+  return new Promise((resolve, reject) => {
+    if(globalCheck()) return resolve();
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error('Could not load ' + src));
+    document.head.appendChild(s);
+  });
+}
+
+async function exportInChosenFormat(){
+  const fmt = document.getElementById('formatSel').value;
+  if(!lastMeta){ alert('Generate a lesson plan first.'); return; }
+  const statusText = document.getElementById('statusText');
+  try{
+    if(fmt === 'onscreen'){
+      return;
+    } else if(fmt === 'pdf'){
+      window.print();
+    } else if(fmt === 'doc'){
+      exportAsDoc();
+    } else if(fmt === 'image'){
+      statusText.textContent = 'Rendering image…';
+      await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js', () => window.html2canvas);
+      const canvas = await window.html2canvas(document.getElementById('docContainer'), {backgroundColor:'#ffffff', scale:2});
+      canvas.toBlob(blob => {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'lesson-plan.png'; a.click();
+        URL.revokeObjectURL(url);
+      });
+      statusText.textContent = 'Image downloaded.';
+    } else if(fmt === 'pptx'){
+      statusText.textContent = 'Building PPTX…';
+      await loadScriptOnce('https://cdnjs.cloudflare.com/ajax/libs/pptxgenjs/3.12.0/pptxgen.bundle.js', () => window.PptxGenJS);
+      exportAsPptx();
+      statusText.textContent = 'PPTX downloaded.';
+    }
+  }catch(err){
+    alert('Could not export as ' + fmt.toUpperCase() + ': ' + (err.message||err) + '\nYou can still use "Copy as text" or "Download .txt" above.');
+  }
+}
+
+function exportAsDoc(){
+  const title = `${lastMeta.subject} — ${lastMeta.chapter}`;
+  const html = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+  <head><meta charset="utf-8"><title>${escHtml(title)}</title></head>
+  <body style="font-family:Calibri, sans-serif;">
+  ${document.getElementById('docContainer').innerHTML}
+  </body></html>`;
+  const blob = new Blob(['\ufeff', html], {type: 'application/msword'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'lesson-plan.doc'; a.click();
+  URL.revokeObjectURL(url);
+}
+
+function exportAsPptx(){
+  const pptx = new window.PptxGenJS();
+  const plan = lastPlan, meta = lastMeta, sections = getSelectedSections();
+  const addSlide = (title, bodyText) => {
+    const slide = pptx.addSlide();
+    slide.background = { color: 'FAF6ED' };
+    slide.addText(title, { x:0.4, y:0.3, w:9, h:0.6, fontSize:22, bold:true, color:'2B3A55', fontFace:'Georgia' });
+    slide.addText(bodyText || '-', { x:0.4, y:1.0, w:9.2, h:4.3, fontSize:14, color:'2A2620', fontFace:'Arial', valign:'top' });
+  };
+  const flat = (v) => Array.isArray(v) ? v.map(i=>'• '+i).join('\n') : (v||'');
+
+  const title = pptx.addSlide();
+  title.background = { color: '2B3A55' };
+  title.addText(meta.chapter, { x:0.5, y:1.6, w:9, h:1.2, fontSize:30, bold:true, color:'FFFFFF', fontFace:'Georgia', align:'center' });
+  title.addText(`${meta.subject}  •  Topic: ${meta.topic}  •  Batch: ${meta.batch}  •  ${meta.difficulty}`, { x:0.5, y:2.9, w:9, h:0.6, fontSize:13, color:'D99A2B', align:'center', fontFace:'Arial' });
+
+  if(sections.includes('revision')) addSlide('Revision', flat(plan.revision));
+  if(sections.includes('objective')) addSlide('Objective', flat(plan.objective));
+  if(sections.includes('materials')) addSlide('Material Required', flat(plan.materials));
+  if(sections.includes('intro')) addSlide('Introductory Questions', flat(plan.intro_questions));
+  if(sections.includes('activity')) addSlide('Activity', flat(plan.activity_instructions) + '\n' + (plan.activity_steps||[]).join('\n') + '\n' + (plan.activity_note||''));
+  if(sections.includes('explanation')) addSlide('Explanation', flat(plan.explanation_instructions) + '\n' + flat(plan.explanation_points));
+  if(sections.includes('practice')) addSlide('Practice Exercise', 'Example: ' + (plan.practice_worked_example||'') + '\n\nQuestions:\n' + flat(plan.practice_questions) + '\n\nAnswers:\n' + flat(plan.practice_answers));
+  if(sections.includes('homework')) addSlide('Homework', flat(plan.homework));
+  if(sections.includes('sel') && plan.sel_competency) addSlide('SEL Focus: ' + plan.sel_competency, flat(plan.sel_integration) + (plan.values_integration ? '\n\n' + flat(plan.values_integration) : ''));
+
+  pptx.writeFile({ fileName: 'lesson-plan.pptx' });
+}
+
+window.addEventListener('DOMContentLoaded', initStaticUI);
+</script>
+</body>
+</html>
